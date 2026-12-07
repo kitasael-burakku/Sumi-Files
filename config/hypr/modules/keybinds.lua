@@ -129,6 +129,9 @@ hl.bind(mainMod .. " + T", sumiShell("theme"), sumiDesc("theme"))
 -- Persistent Bar
 hl.bind(mainMod .. " + CTRL + P", sumiShell("barToggle"), sumiDesc("barToggle"))
 
+-- Edge (la muesca; con la barra, Bar-Edge) en el monitor enfocado
+hl.bind(mainMod .. " + CTRL + E", sumiShell("dockToggle"), sumiDesc("dockToggle"))
+
 -- Peek:
 hl.bind(mainMod .. " + CTRL + SPACE", sumiShell("peek"), sumiDesc("peek"))
 
@@ -329,9 +332,9 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- Workspace scrolling
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+-- Workspace scrolling (this monitor) — m±1 cycles only existing workspaces of the focused monitor
+hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "m+1" }))
+hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "m-1" }))
 
 ------------------------------
 ----   LAYOUT SWITCHER    ----
@@ -353,11 +356,11 @@ hl.bind(mainMod .. "+ SHIFT + O", hl.dsp.exec_cmd([[hyprctl eval 'hl.config({ ge
 -- (chmod +x) y el daemon infinite_desktop_core.py corriendo
 -- (autostart configurado aparte)
 
--- Ciclar workspace — además de los binds numéricos y el scroll del mouse
-hl.bind(mainMod .. " + Z", hl.dsp.focus({ workspace = "-1" }))
-hl.bind(mainMod .. " + X", hl.dsp.focus({ workspace = "+1" }))
-hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.window.move({ workspace = "-1" }))
-hl.bind(mainMod .. " + SHIFT + X", hl.dsp.window.move({ workspace = "+1" }))
+-- Cycle workspace (this monitor) — r±1 stays on the focused monitor, creates a new one past the last
+hl.bind(mainMod .. " + Z", hl.dsp.focus({ workspace = "r-1" }))
+hl.bind(mainMod .. " + X", hl.dsp.focus({ workspace = "r+1" }))
+hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.window.move({ workspace = "r-1" }))
+hl.bind(mainMod .. " + SHIFT + X", hl.dsp.window.move({ workspace = "r+1" }))
 
 -- Toggle floating/tiling — todas las ventanas
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("python3 " .. hyprDir .. "/infinite_desktop/floating_tile_toggle.py"))

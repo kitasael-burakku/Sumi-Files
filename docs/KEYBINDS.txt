@@ -49,6 +49,7 @@ ALT + TAB                  Window Minimizer
 SUPER + U                  Systemd User
 SUPER + T                  Theme Selector
 SUPER + CTRL + P           Persistent Bar
+SUPER + CTRL + E           Edge (la muesca; con la barra,…
 SUPER + CTRL + Space       Peek:
 SUPER + CTRL + X           Command Palette
 SUPER + CTRL + K           Keep Awake
@@ -120,8 +121,8 @@ MOUSE
 
 SUPER + mouse:272          Move / resize windows
 SUPER + mouse:273          Move / resize windows
-SUPER + mouse_down         Workspace scrolling
-SUPER + mouse_up           Workspace scrolling
+SUPER + mouse_down         Workspace scrolling (this monitor)
+SUPER + mouse_up           Workspace scrolling (this monitor)
 
 LAYOUT SWITCHER
 ---------------
@@ -133,9 +134,9 @@ SUPER + SHIFT + O          Scrolling layout
 INFINITE DESKTOP
 ----------------
 
-SUPER + Z                  Ciclar workspace
-SUPER + X                  Ciclar workspace
-SUPER + SHIFT + Z          Ciclar workspace
-SUPER + SHIFT + X          Ciclar workspace
+SUPER + Z                  Cycle workspace (this monitor)
+SUPER + X                  Cycle workspace (this monitor)
+SUPER + SHIFT + Z          Cycle workspace (this monitor)
+SUPER + SHIFT + X          Cycle workspace (this monitor)
 SUPER + D                  Toggle floating/tiling
 SUPER + ALT + Up           Mover ventana (alternativa con Alt)

@@ -13,7 +13,12 @@ end
 
 # Uso de sudo
 function S --wraps=sudo --description 'alias S sudo'
-    sudo $argv
+    command sudo $argv
+end
+
+# Uso de pkexec
+function Sxec --wraps=pkexec --description 'alias Sxec pkexec'
+   command pkexec $argv
 end
 
 # Actualización de repositorios (para repositorios + AUR: sysupdate)

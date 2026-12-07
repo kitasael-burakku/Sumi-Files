@@ -32,6 +32,7 @@ function fastfetch --description "fastfetch with a weighted roulette of configs"
         cachyos:2 \
         hyprmc:2 \
         minimaru_ascii:2 \
+        gentoo:2 \
         duki:1
     set -l default_weight 2
 
